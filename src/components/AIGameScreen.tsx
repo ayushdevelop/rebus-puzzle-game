@@ -11,32 +11,32 @@ import LetterSlots from './LetterSlots';
 import WinModal from './WinModal';
 import ClassicRebusDisplay from './ClassicRebusDisplay';
 
-type Tab    = 'daily' | 'levels';
+type Tab = 'daily' | 'levels';
 type Status = 'loading' | 'playing' | 'paused' | 'won' | 'revealed' | 'error' | 'daily-done';
 
 const DIFF_BG: Record<Difficulty, string> = {
-  easy:   '#f0f0f0',
+  easy: '#f0f0f0',
   medium: '#e0e0e0',
-  hard:   '#cccccc',
+  hard: '#cccccc',
 };
 
 export default function AIGameScreen() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   // ── tab & difficulty ──────────────────────────────────────────────────────
-  const [activeTab,    setActiveTab]    = useState<Tab>('daily');
-  const [difficulty,   setDifficulty]   = useState<Difficulty>('medium');
-  const [levelCounts,  setLevelCounts]  = useState<LevelCounts>({ easy: 0, medium: 0, hard: 0 });
+  const [activeTab, setActiveTab] = useState<Tab>('daily');
+  const [difficulty, setDifficulty] = useState<Difficulty>('medium');
+  const [levelCounts, setLevelCounts] = useState<LevelCounts>({ easy: 0, medium: 0, hard: 0 });
 
   // ── puzzle state ──────────────────────────────────────────────────────────
-  const [puzzle,       setPuzzle]       = useState<ClassicPuzzle | null>(null);
-  const [status,       setStatus]       = useState<Status>('loading');
-  const [typed,        setTyped]        = useState('');
-  const [pastGuesses,  setPastGuesses]  = useState<string[]>([]);
-  const [shaking,      setShaking]      = useState(false);
-  const [showWin,      setShowWin]      = useState(false);
-  const [showHint,     setShowHint]     = useState(false);
-  const [usedAnswers,  setUsedAnswers]  = useState<string[]>([]);
+  const [puzzle, setPuzzle] = useState<ClassicPuzzle | null>(null);
+  const [status, setStatus] = useState<Status>('loading');
+  const [typed, setTyped] = useState('');
+  const [pastGuesses, setPastGuesses] = useState<string[]>([]);
+  const [shaking, setShaking] = useState(false);
+  const [showWin, setShowWin] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+  const [usedAnswers, setUsedAnswers] = useState<string[]>([]);
 
   // ── fetch helpers ─────────────────────────────────────────────────────────
   function resetGameState() {
@@ -125,11 +125,11 @@ export default function AIGameScreen() {
   };
 
   // ── derived ───────────────────────────────────────────────────────────────
-  const answer       = puzzle ? puzzle.answer.replace(/\s/g, '') : '';
-  const maxTyped     = answer.length;
+  const answer = puzzle ? puzzle.answer.replace(/\s/g, '') : '';
+  const maxTyped = answer.length;
   const canShowAnswer = pastGuesses.length >= 1;
-  const isRevealed   = status === 'revealed';
-  const isActive     = status === 'playing' || status === 'paused';
+  const isRevealed = status === 'revealed';
+  const isActive = status === 'playing' || status === 'paused';
 
   const displayLetters = answer.split('').map((_, i) => ({
     char: typed[i] ?? '',
@@ -187,8 +187,8 @@ export default function AIGameScreen() {
   };
 
   // ── special screens ───────────────────────────────────────────────────────
-  const showLoading  = !puzzle || status === 'loading';
-  const showError    = status === 'error';
+  const showLoading = !puzzle || status === 'loading';
+  const showError = status === 'error';
   const showDailyDone = status === 'daily-done';
 
   return (
@@ -202,18 +202,6 @@ export default function AIGameScreen() {
         <div style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: 12, color: 'var(--ink-soft)' }}>
           {status === 'paused' ? 'Paused' : isRevealed ? 'Revealed' : ''}
         </div>
-        <button
-          onClick={() => setStatus(s => s === 'playing' ? 'paused' : 'playing')}
-          disabled={!isActive}
-          className="w-9 h-9 rounded-xl flex items-center justify-center disabled:opacity-30"
-          style={{ background: 'var(--surface)', border: '1.5px solid var(--border)', cursor: 'pointer' }}
-          aria-label={status === 'paused' ? 'Resume' : 'Pause'}
-        >
-          {status === 'paused'
-            ? <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-            : <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
-          }
-        </button>
       </div>
 
       {/* ── tab bar ── */}
