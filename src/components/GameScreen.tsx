@@ -321,7 +321,6 @@ export default function GameScreen({ puzzle }: { puzzle: Puzzle }) {
       {showWin && winStats && (
         <WinModal
           puzzle={puzzle}
-          timeMs={winStats.timeMs}
           hintsUsed={winStats.hintsUsed}
           onNext={() => router.push('/')}
           onClose={() => setShowWin(false)}

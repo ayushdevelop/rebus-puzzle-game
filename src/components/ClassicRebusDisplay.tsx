@@ -1,6 +1,6 @@
 'use client';
 
-import { ClassicVisual, InlinePart } from '@/types';
+import { ClassicVisual, GraphicElement, InlinePart } from '@/types';
 
 // ── shared text style ─────────────────────────────────────────────────────
 const BASE: React.CSSProperties = {
@@ -143,8 +143,68 @@ function SplitLayout({ text }: { text: string }) {
   const right = upper.slice(mid);
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-      <span style={{ ...BASE, fontSize: 28, borderRight: '3px solid var(--primary)', paddingRight: 6 }}>{left}</span>
+      <span style={{ ...BASE, fontSize: 28, borderRight: '3px solid var(--ink)', paddingRight: 6 }}>{left}</span>
       <span style={{ ...BASE, fontSize: 28, paddingLeft: 6 }}>{right}</span>
+    </div>
+  );
+}
+
+function GraphicLayout({ elements }: { elements: GraphicElement[] }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+      {elements.map((el, i) => {
+        if (el.type === 'emoji') {
+          return (
+            <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3 }}>
+              <div style={{
+                width: 60, height: 60,
+                background: 'var(--bg)', border: '2px solid var(--border)',
+                borderRadius: 16,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontSize: 34,
+              }}>
+                {el.emoji}
+              </div>
+              <span style={{
+                fontFamily: 'Nunito, system-ui, sans-serif',
+                fontWeight: 700, fontSize: 9,
+                color: 'var(--ink-soft)',
+                textTransform: 'uppercase', letterSpacing: 0.5,
+              }}>
+                {el.label}
+              </span>
+            </div>
+          );
+        }
+        if (el.type === 'letter') {
+          return (
+            <div key={i} style={{
+              width: 52, height: 52,
+              background: 'var(--ink)',
+              borderRadius: 14,
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontFamily: 'Nunito, system-ui, sans-serif',
+              fontWeight: 900, fontSize: 26,
+              color: 'var(--surface)',
+            }}>
+              {el.text.toUpperCase()}
+            </div>
+          );
+        }
+        if (el.type === 'op') {
+          return (
+            <span key={i} style={{
+              fontFamily: 'Nunito, system-ui, sans-serif',
+              fontWeight: 900, fontSize: 26,
+              color: 'var(--ink-soft)',
+              lineHeight: 1,
+            }}>
+              {el.symbol}
+            </span>
+          );
+        }
+        return null;
+      })}
     </div>
   );
 }
@@ -162,13 +222,14 @@ function InlineLayout({ parts }: { parts: InlinePart[] }) {
 export default function ClassicRebusDisplay({ visual }: { visual: ClassicVisual }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 90 }}>
-      {visual.type === 'stack'      && <StackLayout   top={visual.top} bottom={visual.bottom} />}
-      {visual.type === 'repeat'     && <RepeatLayout  word={visual.word} times={visual.times} />}
-      {visual.type === 'between'    && <BetweenLayout left={visual.left} right={visual.right} />}
-      {visual.type === 'inside'     && <InsideLayout  container={visual.container} content={visual.content} position={visual.position} />}
+      {visual.type === 'stack'      && <StackLayout    top={visual.top} bottom={visual.bottom} />}
+      {visual.type === 'repeat'     && <RepeatLayout   word={visual.word} times={visual.times} />}
+      {visual.type === 'between'    && <BetweenLayout  left={visual.left} right={visual.right} />}
+      {visual.type === 'inside'     && <InsideLayout   container={visual.container} content={visual.content} position={visual.position} />}
       {visual.type === 'above-line' && <AboveLineLayout text={visual.text} />}
-      {visual.type === 'split'      && <SplitLayout   text={visual.text} />}
-      {visual.type === 'inline'     && <InlineLayout  parts={visual.parts} />}
+      {visual.type === 'split'      && <SplitLayout    text={visual.text} />}
+      {visual.type === 'inline'     && <InlineLayout   parts={visual.parts} />}
+      {visual.type === 'graphic'    && <GraphicLayout  elements={visual.elements} />}
     </div>
   );
 }

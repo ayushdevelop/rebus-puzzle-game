@@ -43,10 +43,10 @@ export default function LetterSlots({ letters, shaking, onClick }: Props) {
     >
       {letters.map(({ char, locked }, i) => {
         const filled = char !== '';
-        const bg  = locked ? '#bfa9e0' : filled ? 'var(--primary)' : 'var(--surface)';
+        const bg  = locked ? '#444444' : filled ? 'var(--primary)' : 'var(--surface)';
         const fg  = locked || filled ? '#fff' : 'var(--ink-soft)';
         const border = locked
-          ? '1.5px solid #9d7fd0'
+          ? '1.5px solid #222222'
           : filled
           ? '1.5px solid var(--primary-deep)'
           : '1.5px solid var(--border)';
