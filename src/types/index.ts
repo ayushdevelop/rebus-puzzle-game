@@ -21,6 +21,11 @@ export type InlinePart = {
   style?: 'normal' | 'strike' | 'super' | 'sub' | 'big' | 'small' | 'reverse';
 };
 
+export type GraphicElement =
+  | { type: 'emoji';  emoji: string; label: string }
+  | { type: 'letter'; text: string }
+  | { type: 'op';     symbol: '+' | '-' | '=' };
+
 export type ClassicVisual =
   | { type: 'stack';      top: string; bottom: string }
   | { type: 'repeat';     word: string; times: number }
@@ -28,7 +33,8 @@ export type ClassicVisual =
   | { type: 'inside';     container: string; content: string; position: 'in' | 'out' }
   | { type: 'above-line'; text: string }
   | { type: 'split';      text: string }
-  | { type: 'inline';     parts: InlinePart[] };
+  | { type: 'inline';     parts: InlinePart[] }
+  | { type: 'graphic';    elements: GraphicElement[] };
 
 export interface ClassicPuzzle {
   id: string;

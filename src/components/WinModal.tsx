@@ -6,25 +6,19 @@ import { loadStats } from '@/lib/storage';
 
 interface Props {
   puzzle: Puzzle;
-  timeMs: number;
   hintsUsed: number;
   onNext: () => void;
   onClose: () => void;
   nextLabel?: string;
 }
 
-function fmt(ms: number) {
-  const s = Math.floor(ms / 1000);
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-}
-
-const CONFETTI_COLORS = ['#f6a17a', '#bfa9e0', '#9ed1b3', '#f8d878', '#f0a8b8'];
+const CONFETTI_COLORS = ['#111111', '#444444', '#777777', '#aaaaaa', '#dddddd'];
 
 function ConfettiPiece({ style }: { style: React.CSSProperties }) {
   return <div style={{ position: 'absolute', width: 8, height: 8, borderRadius: 2, ...style }} />;
 }
 
-export default function WinModal({ puzzle, timeMs, hintsUsed, onNext, onClose, nextLabel = 'Back to puzzles  →' }: Props) {
+export default function WinModal({ puzzle, hintsUsed, onNext, onClose, nextLabel = 'Back to puzzles →' }: Props) {
   const [stats, setStats] = useState({ streak: 0, totalSolved: 0 });
   const [confetti] = useState(() =>
     Array.from({ length: 24 }, (_, i) => ({
@@ -43,7 +37,7 @@ export default function WinModal({ puzzle, timeMs, hintsUsed, onNext, onClose, n
   return (
     <div
       className="fixed inset-0 flex items-end justify-center"
-      style={{ background: 'rgba(42,37,32,0.5)', zIndex: 50, backdropFilter: 'blur(2px)' }}
+      style={{ background: 'rgba(0,0,0,0.55)', zIndex: 50, backdropFilter: 'blur(2px)' }}
       onClick={onClose}
     >
       {/* confetti */}
@@ -82,7 +76,6 @@ export default function WinModal({ puzzle, timeMs, hintsUsed, onNext, onClose, n
         {/* stat chips */}
         <div className="flex gap-3 justify-center mb-6">
           {[
-            { label: 'Time',   value: fmt(timeMs) },
             { label: 'Hints',  value: String(hintsUsed) },
             { label: 'Streak', value: `${stats.streak} 🔥` },
           ].map(({ label, value }) => (

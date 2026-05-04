@@ -3,16 +3,14 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #fbf6ee;
+  --bg: #f4f4f4;
   --surface: #ffffff;
-  --ink: #2a2520;
-  --ink-soft: #7a6f64;
-  --border: #efe6d6;
-  --primary: #f6a17a;
-  --primary-deep: #e88858;
-  --secondary: #bfa9e0;
-  --mint: #9ed1b3;
-  --yellow: #f8d878;
+  --ink: #0a0a0a;
+  --ink-soft: #777777;
+  --border: #e2e2e2;
+  --primary: #0a0a0a;
+  --primary-deep: #2a2a2a;
+  --secondary: #555555;
 }
 
 @theme inline {
